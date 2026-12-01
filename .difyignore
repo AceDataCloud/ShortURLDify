@@ -1,3 +1,5 @@
+.difyignore
+.gitignore
 .git
 .github
 .venv

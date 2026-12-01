@@ -2,7 +2,7 @@
 
 Create a shareable short link in a Dify workflow without writing a custom HTTP node. Use the `short_url` output in an End node, notification, or another tool.
 
-Import the [example Workflow](examples/shorten-link.dify.yml) after installing the plugin, or assemble the three nodes below.
+Import the [example Workflow](https://github.com/AceDataCloud/ShortURLDify/blob/main/examples/shorten-link.dify.yml) after installing the plugin, or assemble the three nodes below.
 
 ## Setup
 
@@ -12,3 +12,5 @@ Import the [example Workflow](examples/shorten-link.dify.yml) after installing t
 4. Run the workflow. The tool returns the short link immediately. Each run sends one Short URL API request and uses your Ace Data Cloud account. Review any usage charges in the console. [Short URL API](https://platform.acedata.cloud/documents/shorturl)
 
 Use a public destination that you intend to share. The returned redirect can be opened by anyone who receives it. [Privacy](PRIVACY.md)
+
+[Plugin source](https://github.com/AceDataCloud/ShortURLDify)
