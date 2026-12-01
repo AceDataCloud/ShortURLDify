@@ -8,5 +8,5 @@ class AceShortURLProvider(ToolProvider):
     def _validate_credentials(self, credentials: dict) -> None:
         try:
             ShortURLClient(credentials.get("acedata_bearer_token")).validate()
-        except (ValueError, ShortURLRequestError) as error:
+        except (TypeError, ValueError, ShortURLRequestError) as error:
             raise ToolProviderCredentialValidationError(str(error)) from None

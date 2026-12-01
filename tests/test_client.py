@@ -58,7 +58,7 @@ class TestShortURLClient(TestCase):
             "https://example.org/a b",
             "https://example.org/a\nb",
         ):
-            with self.subTest(value=value), self.assertRaises(ValueError):
+            with self.subTest(value=value), self.assertRaises((TypeError, ValueError)):
                 self.client.shorten(value)
         request.assert_not_called()
 
@@ -99,5 +99,5 @@ class TestShortURLClient(TestCase):
     def test_credential_and_url_format(self):
         self.assertEqual(web_url(" http://example.org "), "http://example.org")
         for token in (None, " ", "Bearer", "x\ny", "á"):
-            with self.subTest(token=token), self.assertRaises(ValueError):
+            with self.subTest(token=token), self.assertRaises((TypeError, ValueError)):
                 ShortURLClient(token)

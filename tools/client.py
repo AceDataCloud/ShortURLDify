@@ -11,7 +11,7 @@ class ShortURLRequestError(RuntimeError):
 
 def web_url(value: object) -> str:
     if not isinstance(value, str):
-        raise ValueError("Enter an absolute HTTP or HTTPS URL.")
+        raise TypeError("Enter an absolute HTTP or HTTPS URL.")
     value = value.strip()
     if any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value):
         raise ValueError("The URL contains an invalid space or control character.")
@@ -36,7 +36,7 @@ def web_url(value: object) -> str:
 class ShortURLClient:
     def __init__(self, credential: object) -> None:
         if not isinstance(credential, str):
-            raise ValueError("Enter an Ace Data Cloud API key.")
+            raise TypeError("Enter an Ace Data Cloud API key.")
         token = credential.strip()
         if token.lower().startswith("bearer "):
             token = token[7:].strip()
@@ -100,7 +100,7 @@ class ShortURLClient:
             raise ShortURLRequestError("Ace Data Cloud did not return a short link.")
         try:
             return web_url(data.get("url"))
-        except ValueError:
+        except (TypeError, ValueError):
             raise ShortURLRequestError(
                 "Ace Data Cloud did not return a valid short link."
             ) from None
