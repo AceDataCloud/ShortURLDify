@@ -1,0 +1,28 @@
+identity:
+  author: acedatacloud
+  name: ace_short_url
+  label:
+    en_US: Ace Short URL
+    zh_Hans: Ace 短链接
+  description:
+    en_US: Create shareable short links from web URLs.
+    zh_Hans: 将网页链接转换为便于分享的短链接。
+  icon: icon.svg
+  tags:
+    - utilities
+credentials_for_provider:
+  acedata_bearer_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Ace Data Cloud General application API key
+      zh_Hans: Ace Data Cloud 通用应用 API Key
+    help:
+      en_US: Use a General application key with Short URL and read-only model catalog access.
+      zh_Hans: 请使用可访问短链接和只读模型目录的通用应用 Key。
+    url: https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen
+extra:
+  python:
+    source: provider/ace_short_url.py
+tools:
+  - tools/shorten_url.yaml
