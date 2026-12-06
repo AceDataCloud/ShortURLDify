@@ -1,5 +1,7 @@
 # Ace Short URL for Dify
 
+> **Retired standalone Dify plugin.** Standalone Dify development and new submissions have ended. Existing installations can continue using the original plugin. The last author package is [v0.1.1](https://github.com/AceDataCloud/ShortURLDify/releases/tag/v0.1.1) and remains available for workspaces that allow local installation. For new workflows, use the documented Short URL API where the workspace supports HTTP requests. Retain the existing destination checks.
+
 Create a shareable short link in a Dify workflow without writing a custom HTTP node. Use the `short_url` output in an End node, notification, or another tool.
 
 Import the [example Workflow](https://github.com/AceDataCloud/ShortURLDify/blob/main/examples/shorten-link.dify.yml) after installing the plugin, or assemble the three nodes below.
